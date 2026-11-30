@@ -1,0 +1,2499 @@
+
+/* =========================================
+   AURA 2.0 — PERSONAL AI OPERATING SYSTEM
+   Premium Cosmic Interface
+========================================= */
+
+
+/* ---------- 1. GLOBAL SETTINGS ---------- */
+
+:root {
+    --bg-primary: #080a12;
+    --bg-secondary: #0e1220;
+    --bg-card: rgba(20, 26, 43, 0.82);
+    --bg-hover: rgba(155, 140, 255, 0.10);
+
+    --accent: #9b8cff;
+    --accent-light: #b9adff;
+    --cyan: #55e6dc;
+    --green: #67e6a5;
+    --orange: #ffb86c;
+    --pink: #ed91c8;
+    --blue: #75aaff;
+    --yellow: #f6d477;
+
+    --text-primary: #f3f2ff;
+    --text-secondary: #a1a6bb;
+    --text-muted: #686f86;
+
+    --border: rgba(173, 166, 255, 0.13);
+    --shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+
+    --radius-lg: 22px;
+    --radius-md: 15px;
+    --radius-sm: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 80% 0%, rgba(95, 77, 190, 0.13), transparent 35%),
+        radial-gradient(ellipse at 0% 80%, rgba(44, 143, 164, 0.08), transparent 30%),
+        var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: rgba(155, 140, 255, 0.35);
+    color: white;
+}
+
+
+/* ---------- 2. MAIN LAYOUT ---------- */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 42px 50px;
+}
+
+
+/* ---------- 3. SIDEBAR ---------- */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 19px 22px;
+    background: rgba(12, 15, 27, 0.92);
+    border-right: 1px solid var(--border);
+    backdrop-filter: blur(22px);
+    z-index: 20;
+}
+
+.sidebar-brand {
+    padding: 0 13px 38px;
+}
+
+.logo {
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    background: linear-gradient(120deg, #ffffff, #a99aff 65%, #55e6dc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.brand-caption {
+    margin-top: 5px;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: var(--text-muted);
+}
+
+.sidebar-label {
+    padding: 0 13px;
+    margin-bottom: 14px;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    border-radius: 11px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.25s ease;
+}
+
+.sidebar-nav a span {
+    width: 19px;
+    text-align: center;
+    font-size: 17px;
+    color: #9299b3;
+}
+
+.sidebar-nav a:hover {
+    color: white;
+    background: var(--bg-hover);
+    transform: translateX(3px);
+}
+
+.sidebar-nav a.active {
+    color: white;
+    background: linear-gradient(
+        100deg,
+        rgba(155, 140, 255, 0.20),
+        rgba(85, 230, 220, 0.06)
+    );
+    border: 1px solid rgba(155, 140, 255, 0.18);
+}
+
+.sidebar-nav a.active span {
+    color: var(--accent-light);
+}
+
+.sidebar-nav a.active::before {
+    content: "";
+    position: absolute;
+    left: -19px;
+    top: 25%;
+    height: 50%;
+    width: 3px;
+    border-radius: 5px;
+    background: var(--accent);
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-ai-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.sidebar-ai-card strong,
+.sidebar-ai-card small {
+    display: block;
+}
+
+.sidebar-ai-card strong {
+    font-size: 12px;
+}
+
+.sidebar-ai-card small {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px rgba(103, 230, 165, 0.7);
+    animation: statusPulse 2s infinite;
+}
+
+.sidebar-footer {
+    padding: 15px 12px 0;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-footer p {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.sidebar-footer span {
+    display: block;
+    margin-top: 8px;
+    color: #596078;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+
+/* ---------- 4. TOPBAR ---------- */
+
+.topbar {
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 38px;
+}
+
+.workspace-name {
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.breadcrumb {
+    margin-top: 5px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-secondary);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.profile-avatar {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(155, 140, 255, 0.4);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6c5bc5, #292c55);
+    font-weight: 700;
+}
+
+
+/* ---------- 5. PAGE NAVIGATION ---------- */
+
+.app-page {
+    display: none;
+    animation: pageEnter 0.45s ease;
+}
+
+.app-page.active {
+    display: block;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------- 6. HERO SECTION ---------- */
+
+.hero-section {
+    position: relative;
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 48px 55px;
+    margin-bottom: 55px;
+    overflow: hidden;
+    border: 1px solid rgba(155, 140, 255, 0.20);
+    border-radius: 25px;
+    background:
+        radial-gradient(ellipse at 78% 50%, rgba(115, 92, 220, 0.22), transparent 35%),
+        linear-gradient(115deg, #15172b, #11182b 55%, #121e30);
+    box-shadow: var(--shadow);
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    right: 5%;
+    top: -200px;
+    border-radius: 50%;
+    background: rgba(155, 140, 255, 0.09);
+    filter: blur(75px);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 540px;
+}
+
+.greeting,
+.section-eyebrow {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.hero-content h2 {
+    margin: 18px 0;
+    font-size: clamp(35px, 4.5vw, 55px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.hero-content h2 span {
+    color: var(--accent-light);
+    text-shadow: 0 0 35px rgba(155, 140, 255, 0.3);
+}
+
+.description {
+    max-width: 450px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.hero-button {
+    margin-top: 26px;
+    padding: 13px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    color: white;
+    background: linear-gradient(110deg, #7968d5, #6859b5);
+    box-shadow: 0 8px 25px rgba(112, 94, 205, 0.22);
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.hero-button span {
+    margin-right: 8px;
+}
+
+.hero-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(112, 94, 205, 0.4);
+}
+
+
+/* ---------- 7. ORBIT VISUAL ---------- */
+
+.hero-orbit {
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    right: 9%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(177, 163, 255, 0.35);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(155, 140, 255, 0.07);
+}
+
+.orbit-one {
+    width: 125px;
+    height: 125px;
+    border-color: rgba(85, 230, 220, 0.5);
+}
+
+.orbit-two {
+    width: 210px;
+    height: 210px;
+    border-style: dashed;
+    animation: orbitRotate 22s linear infinite;
+}
+
+.orbit-three {
+    width: 285px;
+    height: 285px;
+    border-color: rgba(155, 140, 255, 0.2);
+    animation: orbitRotate 35s linear infinite reverse;
+}
+
+.orbit-core {
+    position: relative;
+    z-index: 2;
+    width: 85px;
+    height: 85px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #9281ed, #3a477c);
+    color: white;
+    font-size: 34px;
+    font-weight: 800;
+    box-shadow:
+        0 0 35px rgba(155, 140, 255, 0.6),
+        inset 0 0 20px rgba(255, 255, 255, 0.15);
+    animation: coreFloat 4s ease-in-out infinite;
+}
+
+.orbit-glow {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(126, 105, 255, 0.16);
+    filter: blur(55px);
+}
+
+@keyframes orbitRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes coreFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+
+/* ---------- 8. DASHBOARD SECTIONS ---------- */
+
+.dashboard-section {
+    margin-bottom: 48px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 21px;
+}
+
+.section-heading h3 {
+    margin-top: 8px;
+    font-size: 21px;
+    letter-spacing: -0.5px;
+}
+
+.section-note {
+    color: var(--text-muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+
+/* ---------- 9. OVERVIEW CARDS ---------- */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.overview-card {
+    position: relative;
+    padding: 22px;
+    min-height: 170px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    backdrop-filter: blur(15px);
+    transition: 0.25s ease;
+}
+
+.overview-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(155, 140, 255, 0.38);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.overview-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.overview-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 18px;
+}
+
+.violet {
+    color: var(--accent-light);
+    background: rgba(155, 140, 255, 0.13);
+}
+
+.cyan {
+    color: var(--cyan);
+    background: rgba(85, 230, 220, 0.11);
+}
+
+.green {
+    color: var(--green);
+    background: rgba(103, 230, 165, 0.11);
+}
+
+.orange {
+    color: var(--orange);
+    background: rgba(255, 184, 108, 0.11);
+}
+
+.blue {
+    color: var(--blue);
+    background: rgba(117, 170, 255, 0.11);
+}
+
+.pink {
+    color: var(--pink);
+    background: rgba(237, 145, 200, 0.11);
+}
+
+.yellow {
+    color: var(--yellow);
+    background: rgba(246, 212, 119, 0.11);
+}
+
+.card-indicator {
+    color: var(--text-muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.overview-card h3 {
+    margin-top: 20px;
+    font-size: 29px;
+}
+
+.overview-card p {
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.overview-card small {
+    display: block;
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+
+/* ---------- 10. MODULE CARDS ---------- */
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.module-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    min-height: 125px;
+    padding: 22px 19px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(155, 140, 255, 0.42);
+    background: rgba(31, 36, 58, 0.95);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+}
+
+.module-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.module-card h3 {
+    margin: 3px 0 8px;
+    font-size: 13px;
+}
+
+.module-card p {
+    max-width: 190px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.module-arrow {
+    position: absolute;
+    right: 17px;
+    top: 17px;
+    color: var(--text-muted);
+    transition: 0.25s ease;
+}
+
+.module-card:hover .module-arrow {
+    color: var(--cyan);
+    transform: translate(3px, -3px);
+}
+
+
+/* ---------- 11. QUICK ACTIONS ---------- */
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.quick-actions button {
+    padding: 15px 12px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.025);
+    font-size: 11px;
+    transition: 0.25s ease;
+}
+
+.quick-actions button span {
+    margin-right: 7px;
+    color: var(--accent-light);
+}
+
+.quick-actions button:hover {
+    color: white;
+    border-color: var(--accent);
+    background: var(--bg-hover);
+}
+
+
+/* ---------- 12. PAGE HEADINGS ---------- */
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.page-heading h2 {
+    margin: 12px 0 8px;
+    font-size: 31px;
+    letter-spacing: -1px;
+}
+
+.page-heading > p:last-child {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ---------- 13. FEATURE PANELS ---------- */
+
+.feature-panel {
+    padding: 25px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(15px);
+}
+
+.feature-panel h3 {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.feature-panel > p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ---------- 14. FORMS ---------- */
+
+#taskForm,
+#goalForm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#taskForm input,
+#goalForm input,
+#taskForm select,
+#goalForm select,
+#editTaskForm input,
+#editTaskForm select {
+    min-width: 0;
+    flex: 1;
+    min-height: 45px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text-primary);
+    background: #111625;
+    font-size: 12px;
+}
+
+input::placeholder {
+    color: #707890;
+}
+
+input[type="date"] {
+    color-scheme: dark;
+}
+
+select option {
+    color: white;
+    background: #111625;
+}
+
+#taskForm button,
+#goalForm button {
+    min-height: 45px;
+    padding: 0 19px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(110deg, #7868d4, #6254ad);
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+#taskForm button:hover,
+#goalForm button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+
+/* ---------- 15. TASK STATISTICS ---------- */
+
+.task-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.task-statistics > div {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.task-statistics h2 {
+    margin-bottom: 7px;
+    color: var(--accent-light);
+    font-size: 26px;
+}
+
+.task-statistics p {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+
+/* ---------- 16. TASK FILTERS ---------- */
+
+.task-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    background: transparent;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    color: white;
+    border-color: rgba(155, 140, 255, 0.5);
+    background: rgba(155, 140, 255, 0.13);
+}
+
+
+/* ---------- 17. TASK CARDS ---------- */
+
+#taskList {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+#taskList > p {
+    padding: 20px;
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+#taskList .feature-panel {
+    margin: 0;
+    padding: 19px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+#taskList .feature-panel h3 {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+#taskList .feature-panel > p {
+    margin: 7px 0;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.task-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 10px !important;
+}
+
+.task-status.completed {
+    color: var(--green);
+    background: rgba(103, 230, 165, 0.1);
+}
+
+.task-status.overdue {
+    color: #ff8585;
+    background: rgba(255, 100, 100, 0.1);
+}
+
+.task-status.due-today {
+    color: var(--orange);
+    background: rgba(255, 184, 108, 0.1);
+}
+
+.task-status.upcoming {
+    color: var(--cyan);
+    background: rgba(85, 230, 220, 0.1);
+}
+
+.task-status.no-deadline {
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+#taskList .feature-panel button {
+    margin: 10px 7px 0 0;
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text-secondary);
+    background: transparent;
+    font-size: 10px;
+    transition: 0.2s ease;
+}
+
+#taskList .feature-panel button:hover {
+    color: white;
+    border-color: var(--accent);
+    background: var(--bg-hover);
+}
+
+
+/* ---------- 18. ASSISTANT INTERFACE ---------- */
+
+.chat-workspace {
+    min-height: calc(100vh - 140px);
+}
+
+.assistant-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 570px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: rgba(15, 20, 34, 0.9);
+    box-shadow: var(--shadow);
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 19px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.assistant-identity {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.assistant-symbol {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(135deg, #9584f1, #4e6b9f);
+    font-size: 23px;
+    box-shadow: 0 0 22px rgba(155, 140, 255, 0.23);
+}
+
+.assistant-identity h3 {
+    font-size: 14px;
+}
+
+.assistant-identity p {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.ai-status {
+    color: var(--green);
+    font-size: 11px;
+}
+
+.chat-messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    min-height: 390px;
+    max-height: 520px;
+    overflow-y: auto;
+    padding: 28px;
+}
+
+.message {
+    max-width: 75%;
+    padding: 15px 18px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    animation: messageEnter 0.25s ease;
+}
+
+.message p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--accent-light);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.aura-message {
+    align-self: flex-start;
+    background: rgba(155, 140, 255, 0.07);
+}
+
+.user-message {
+    align-self: flex-end;
+    border-color: rgba(85, 230, 220, 0.2);
+    background: rgba(85, 230, 220, 0.07);
+}
+
+.user-message .message-label {
+    color: var(--cyan);
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 12px;
+    padding: 18px 22px;
+    border-top: 1px solid var(--border);
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    height: 47px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    color: white;
+    background: #101625;
+    font-size: 12px;
+}
+
+.chat-input-area input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(155, 140, 255, 0.08);
+}
+
+.chat-input-area button {
+    padding: 0 21px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(110deg, #7968d5, #6254ad);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.chat-input-area button:hover {
+    filter: brightness(1.15);
+}
+
+.chat-disclaimer {
+    padding: 0 20px 16px;
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 9px;
+}
+
+@keyframes messageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------- 19. FLOATING ASSISTANT ---------- */
+
+.assistant-launcher {
+    position: fixed;
+    right: 30px;
+    bottom: 28px;
+    z-index: 50;
+    width: 61px;
+    height: 61px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    color: white;
+    background: linear-gradient(140deg, #a28fff, #6257bd);
+    box-shadow:
+        0 0 30px rgba(155, 140, 255, 0.4),
+        0 10px 30px rgba(0, 0, 0, 0.35);
+    transition: 0.25s ease;
+}
+
+.assistant-launcher:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 40px rgba(155, 140, 255, 0.6);
+}
+
+.assistant-launcher[hidden] {
+    display: none;
+}
+
+.launcher-icon {
+    font-size: 29px;
+}
+
+.assistant-launcher-pulse {
+    position: absolute;
+    inset: -6px;
+    border: 1px solid rgba(155, 140, 255, 0.55);
+    border-radius: 50%;
+    animation: launcherPulse 2.5s infinite;
+    pointer-events: none;
+}
+
+@keyframes launcherPulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+
+/* ---------- 20. EDIT TASK MODAL ---------- */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(2, 4, 12, 0.78);
+    backdrop-filter: blur(9px);
+}
+
+.modal-overlay.show {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+}
+
+.edit-modal {
+    width: 100%;
+    max-width: 440px;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    background: #131a2b;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+    animation: modalEnter 0.25s ease;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+}
+
+.modal-header p {
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.modal-header button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    background: transparent;
+    font-size: 20px;
+}
+
+#editTaskForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#editTaskForm label {
+    margin-top: 7px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+#editTaskForm input,
+#editTaskForm select {
+    flex: initial;
+    width: 100%;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.modal-actions button {
+    padding: 11px 17px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    background: transparent;
+    font-size: 11px;
+}
+
+.modal-actions button[type="submit"] {
+    border: none;
+    background: linear-gradient(110deg, #7968d5, #6254ad);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ---------- 21. SCROLLBARS ---------- */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #343951;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #625b91;
+}
+
+
+/* ---------- 22. RESPONSIVE DESIGN ---------- */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .main-content {
+        padding: 0 25px 40px;
+    }
+
+    .overview-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .module-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-orbit {
+        right: 3%;
+        opacity: 0.65;
+    }
+}
+
+
+@media (max-width: 760px) {
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        padding: 17px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-brand {
+        padding: 0 7px 17px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .sidebar-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .sidebar-nav a {
+        flex: 0 0 auto;
+        gap: 7px;
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .sidebar-nav a.active::before {
+        display: none;
+    }
+
+    .main-content {
+        padding: 0 18px 35px;
+    }
+
+    .topbar {
+        height: 70px;
+        margin-bottom: 25px;
+    }
+
+    .hero-section {
+        min-height: 330px;
+        padding: 34px 25px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-orbit {
+        right: -95px;
+        opacity: 0.2;
+    }
+
+    .hero-content h2 {
+        font-size: 39px;
+    }
+
+    .overview-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .module-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-note {
+        display: none;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .system-status {
+        font-size: 8px;
+    }
+
+    .profile-avatar {
+        width: 33px;
+        height: 33px;
+    }
+
+    .overview-grid,
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overview-card {
+        min-height: 145px;
+    }
+
+    .hero-section {
+        min-height: 340px;
+        padding: 30px 20px;
+    }
+
+    .hero-content h2 {
+        font-size: 35px;
+    }
+
+    .hero-content .description {
+        font-size: 12px;
+    }
+
+    .section-heading h3 {
+        font-size: 18px;
+    }
+
+    .page-heading h2 {
+        font-size: 27px;
+    }
+
+    .feature-panel {
+        padding: 18px;
+    }
+
+    #taskForm,
+    #goalForm {
+        flex-direction: column;
+    }
+
+    #taskForm input,
+    #goalForm input,
+    #taskForm select,
+    #goalForm select,
+    #taskForm button,
+    #goalForm button {
+        width: 100%;
+        flex: initial;
+    }
+
+    .task-statistics {
+        gap: 8px;
+    }
+
+    .task-statistics > div {
+        padding: 12px;
+    }
+
+    .task-statistics h2 {
+        font-size: 21px;
+    }
+
+    .task-statistics p {
+        font-size: 9px;
+    }
+
+    .chat-messages {
+        padding: 17px;
+    }
+
+    .message {
+        max-width: 92%;
+    }
+
+    .chat-input-area {
+        padding: 13px;
+    }
+
+    .chat-input-area button {
+        padding: 0 13px;
+    }
+
+    .assistant-launcher {
+        width: 53px;
+        height: 53px;
+        right: 17px;
+        bottom: 17px;
+    }
+}
+
+
+/* ---------- 23. REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* =========================================
+   AURA — CALENDAR MODULE
+========================================= */
+
+#calendar .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+#calendar .feature-panel {
+    margin-bottom: 25px;
+}
+
+#calendar form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+#calendar input,
+#calendar textarea,
+#calendar select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #293449;
+    border-radius: 10px;
+    background: #101827;
+    color: #e8edf5;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#calendar input:focus,
+#calendar textarea:focus,
+#calendar select:focus {
+    border-color: #27e5d2;
+}
+
+#calendar input::placeholder,
+#calendar textarea::placeholder {
+    color: #788398;
+}
+
+#calendar label {
+    color: #aeb9ca;
+    font-size: 13px;
+    margin-bottom: -8px;
+}
+
+#calendar form button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #27e5d2;
+    color: #07111b;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#calendar form button:hover {
+    background: #19cbbb;
+    transform: translateY(-1px);
+}
+
+#calendar #eventsList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#calendar #eventsList .event-card {
+    padding: 18px;
+    border: 1px solid #293449;
+    border-radius: 12px;
+    background: #101827;
+}
+
+#calendar #eventsList .event-card h4 {
+    color: #e8edf5;
+    margin-bottom: 8px;
+}
+
+#calendar #eventsList .event-card p {
+    color: #aeb9ca;
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+#calendar #eventsList .event-card button {
+    margin: 12px 8px 0 0;
+    padding: 8px 14px;
+    border: 1px solid #293449;
+    border-radius: 8px;
+    background: #182438;
+    color: #27e5d2;
+    cursor: pointer;
+}
+
+#calendar #eventsList .event-card button:hover {
+    background: #22334b;
+}
+
+@media (max-width: 600px) {
+    #calendar .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   AURA — GOALS MODULE
+========================================= */
+
+/* Goal form */
+
+#goals #goalForm {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 1.2fr auto;
+    gap: 14px;
+    align-items: center;
+    margin-top: 22px;
+}
+
+#goals #goalForm input,
+#goals #goalForm select {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #293449;
+    border-radius: 11px;
+    background: #101827;
+    color: #e8edf5;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#goals #goalForm input:focus,
+#goals #goalForm select:focus {
+    border-color: #9278ed;
+}
+
+#goals #goalForm input::placeholder {
+    color: #788398;
+}
+
+/* Create goal button */
+
+#goals #goalForm button {
+    padding: 15px 22px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #8971e8, #6651b8);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#goals #goalForm button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(137, 113, 232, 0.2);
+}
+
+/* Goal list */
+
+#goals #goalList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 22px;
+}
+
+/* Individual goal card */
+
+#goals #goalList .feature-panel {
+    padding: 28px 30px;
+    margin-bottom: 0;
+    border: 1px solid #293449;
+    border-radius: 20px;
+    background: #151c2c;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+#goals #goalList .feature-panel:hover {
+    border-color: #62549b;
+    transform: translateY(-2px);
+}
+
+#goals #goalList h3 {
+    margin-bottom: 14px;
+    color: #f0efff;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+#goals #goalList p {
+    color: #a6aec2;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Goal status */
+
+#goals #goalList .task-status {
+    display: inline-block;
+    width: fit-content;
+    margin: 12px 0;
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#goals #goalList .task-status.upcoming {
+    background: rgba(39, 229, 210, 0.12);
+    color: #48e5d5;
+}
+
+#goals #goalList .task-status.completed {
+    background: rgba(72, 187, 120, 0.12);
+    color: #68d69b;
+}
+
+/* Goal action buttons */
+
+#goals #goalList button {
+    margin: 10px 10px 0 0;
+    padding: 10px 17px;
+    border: 1px solid #39415b;
+    border-radius: 9px;
+    background: #202941;
+    color: #dcd5ff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#goals #goalList button:hover {
+    border-color: #8971e8;
+    background: #302a50;
+    transform: translateY(-1px);
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    #goals #goalForm {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    #goals #goalForm {
+        grid-template-columns: 1fr;
+    }
+
+    #goals #goalList .feature-panel {
+        padding: 20px;
+    }
+
+    #goals #goalList button {
+        margin-right: 6px;
+    }
+}
+
+/* =========================================
+   AURA — SKILLTRACK MODULE
+========================================= */
+
+/* Statistics */
+
+#skills .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+#skills .stat-card {
+    padding: 25px;
+    background: #151b2b;
+    border: 1px solid #293449;
+    border-radius: 18px;
+    transition: 0.25s ease;
+}
+
+#skills .stat-card:hover {
+    border-color: #8270df;
+    transform: translateY(-3px);
+}
+
+#skills .stat-card h3 {
+    color: #b5a5ff;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+#skills .stat-card p {
+    color: #aeb9ca;
+    font-size: 13px;
+}
+
+
+/* Feature Panels */
+
+#skills .feature-panel {
+    padding: 28px;
+    margin-bottom: 25px;
+    background: #121827;
+    border: 1px solid #293449;
+    border-radius: 22px;
+}
+
+#skills .feature-panel > h3 {
+    color: #f0efff;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+#skills .feature-panel > p {
+    color: #9da9bd;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/* Create Learning Path Form */
+
+#skills #learningPathForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#skills #learningPathForm input,
+#skills #learningPathForm select,
+#skills #learningPathForm textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #293449;
+    border-radius: 11px;
+    background: #101827;
+    color: #e8edf5;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#skills #learningPathForm input:focus,
+#skills #learningPathForm select:focus,
+#skills #learningPathForm textarea:focus {
+    border-color: #27e5d2;
+}
+
+#skills #learningPathForm input::placeholder,
+#skills #learningPathForm textarea::placeholder {
+    color: #788398;
+}
+
+#skills #learningPathForm button {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 11px;
+    background: #7865d5;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#skills #learningPathForm button:hover {
+    background: #8977e8;
+    transform: translateY(-2px);
+}
+
+
+/* Learning Path Cards */
+
+#skills .learning-path-card {
+    padding: 22px;
+    margin-top: 15px;
+    border: 1px solid #293449;
+    border-radius: 15px;
+    background: #171e30;
+    transition: 0.2s ease;
+}
+
+#skills .learning-path-card:hover {
+    border-color: #7865d5;
+}
+
+#skills .learning-path-card h4 {
+    color: #eeeaff;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+#skills .learning-path-card p {
+    color: #aeb9ca;
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+#skills .learning-path-card button {
+    padding: 9px 14px;
+    margin: 12px 8px 0 0;
+    border: 1px solid #3b4560;
+    border-radius: 8px;
+    background: #202a40;
+    color: #b5a5ff;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#skills .learning-path-card button:hover {
+    background: #303b58;
+}
+
+
+/* Lesson Cards */
+
+#skills .lesson-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px;
+    margin-top: 12px;
+    border: 1px solid #293449;
+    border-radius: 12px;
+    background: #171e30;
+}
+
+#skills .lesson-card h4 {
+    color: #e8edf5;
+    font-size: 14px;
+}
+
+#skills .lesson-card p {
+    color: #9da9bd;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+#skills .lesson-card button {
+    padding: 9px 13px;
+    border: none;
+    border-radius: 8px;
+    background: #183c42;
+    color: #27e5d2;
+    cursor: pointer;
+}
+
+#skills .lesson-card button:hover {
+    background: #20545a;
+}
+
+
+/* Progress Tracker */
+
+#skills .progress-container {
+    margin-top: 22px;
+}
+
+#skills .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: #b5bfd0;
+    font-size: 13px;
+}
+
+#skills .progress-info strong {
+    color: #27e5d2;
+    font-size: 15px;
+}
+
+#skills .progress-bar {
+    width: 100%;
+    height: 11px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #252e42;
+}
+
+#skills .progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #7865d5, #27e5d2);
+    transition: width 0.4s ease;
+}
+
+
+/* Empty States */
+
+#skills #learningPathsList > p,
+#skills #lessonsSection > p {
+    padding: 20px;
+    color: #8793a9;
+    text-align: center;
+    border: 1px dashed #344058;
+    border-radius: 12px;
+}
+
+
+/* Responsive Layout */
+
+@media (max-width: 1000px) {
+
+    #skills .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #skills .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #skills .feature-panel {
+        padding: 20px;
+    }
+
+    #skills .lesson-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+/* =========================================
+   AURA — SKILLTRACK LESSON FORM
+========================================= */
+
+#skills .lesson-create-form {
+    padding: 20px;
+    margin-bottom: 25px;
+    background: #171e30;
+    border: 1px solid #293449;
+    border-radius: 15px;
+}
+
+#skills .lesson-create-form h3,
+#skills .lesson-list h3 {
+    color: #eeeaff;
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+#skills #lessonForm {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+#skills #lessonForm input,
+#skills #lessonForm textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #293449;
+    border-radius: 10px;
+    background: #101827;
+    color: #e8edf5;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+#skills #lessonForm input:focus,
+#skills #lessonForm textarea:focus {
+    border-color: #27e5d2;
+}
+
+#skills #lessonForm button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #7865d5;
+    color: white;
+    cursor: pointer;
+}
+
+#skills .lesson-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#skills .lesson-actions button:last-child {
+    background: #44252e;
+    color: #ff9ca9;
+}
+
+/* =========================================
+   AURA 2.0 — NOTES MODULE
+========================================= */
+
+/* MAIN NOTES PAGE */
+
+#notes {
+    width: 100%;
+}
+
+#notes .page-heading {
+    margin-bottom: 30px;
+}
+
+#notes .page-heading h2 {
+    color: var(--text-primary);
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+#notes .page-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/* NOTES PANELS */
+
+#notes > .feature-panel {
+    position: relative;
+    padding: 25px;
+    margin-bottom: 24px;
+    background: linear-gradient(
+        145deg,
+        rgba(20, 26, 42, 0.96),
+        rgba(16, 20, 33, 0.96)
+    );
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: border-color 0.25s ease,
+                transform 0.25s ease;
+}
+
+#notes > .feature-panel:hover {
+    border-color: rgba(155, 140, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+#notes > .feature-panel > h3 {
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 650;
+    margin-bottom: 9px;
+}
+
+#notes > .feature-panel > p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* NOTES LIST */
+
+#notes #notesList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+#notes #notesList > p {
+    grid-column: 1 / -1;
+    padding: 24px;
+    text-align: center;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+}
+
+
+/* INDIVIDUAL NOTE CARDS */
+
+#notes #notesList .feature-panel {
+    min-width: 0;
+    padding: 22px;
+    margin: 0;
+    background: rgba(12, 17, 29, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: all 0.25s ease;
+}
+
+#notes #notesList .feature-panel:hover {
+    border-color: rgba(85, 230, 220, 0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+#notes #notesList .feature-panel h3 {
+    color: var(--text-primary);
+    font-size: 17px;
+    font-weight: 650;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+#notes #notesList .feature-panel p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+#notes #notesList .feature-panel p:nth-of-type(2) {
+    color: #c1c8da;
+    white-space: pre-wrap;
+}
+
+
+/* NOTE ACTION BUTTONS */
+
+#notes #notesList .feature-panel button {
+    padding: 9px 15px;
+    margin: 5px 5px 0 0;
+    border: 1px solid rgba(155, 140, 255, 0.25);
+    border-radius: 9px;
+    background: rgba(155, 140, 255, 0.12);
+    color: var(--accent-light);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#notes #notesList .feature-panel button:hover {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+#notes #notesList .feature-panel button:last-child {
+    background: rgba(255, 90, 110, 0.09);
+    color: #ff9ca9;
+    border-color: rgba(255, 90, 110, 0.2);
+}
+
+#notes #notesList .feature-panel button:last-child:hover {
+    background: #d94b64;
+    color: white;
+}
+
+
+/* PINNED NOTE INDICATOR */
+
+#notes #notesList .feature-panel p:nth-of-type(3) {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: rgba(155, 140, 255, 0.1);
+    color: var(--accent-light);
+    font-size: 11px;
+}
+
+
+/* NOTE FORM — WHEN PRESENT */
+
+#notes #noteForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#notes #noteForm input,
+#notes #noteForm textarea,
+#notes #noteForm select {
+    width: 100%;
+    padding: 13px 15px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#notes #noteForm input:focus,
+#notes #noteForm textarea:focus,
+#notes #noteForm select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(155, 140, 255, 0.1);
+}
+
+#notes #noteForm textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#notes #noteForm input::placeholder,
+#notes #noteForm textarea::placeholder {
+    color: #737e98;
+}
+
+#notes #noteForm label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+#notes #noteForm input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--accent);
+}
+
+#notes #noteForm button {
+    width: fit-content;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #9b8cff, #7865d5);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#notes #noteForm button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(155, 140, 255, 0.25);
+}
+
+
+/* RESPONSIVE NOTES LAYOUT */
+
+@media (max-width: 900px) {
+    #notes #notesList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #notes .page-heading h2 {
+        font-size: 25px;
+    }
+
+    #notes > .feature-panel {
+        padding: 18px;
+    }
+
+    #notes #notesList {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #notes #notesList .feature-panel {
+        padding: 18px;
+    }
+
+    #notes #notesList .feature-panel button {
+        padding: 9px 12px;
+    }
+
+    #notes #noteForm button {
+        width: 100%;
+    }
+}
+/* =========================================
+   AURA — AM / PM TIME INPUTS
+========================================= */
+
+#eventStartTime,
+#eventEndTime {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+
+    background: #101827;
+    color: #e8edf5;
+
+    border: 1px solid #293449;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+#eventStartTime::placeholder,
+#eventEndTime::placeholder {
+    color: #8490a5;
+    opacity: 1;
+}
+
+#eventStartTime:focus,
+#eventEndTime:focus {
+    border-color: #27e5d2;
+    box-shadow: 0 0 0 3px rgba(39, 229, 210, 0.12);
+}
+
+#eventStartTime:hover,
+#eventEndTime:hover {
+    border-color: #7865d5;
+}
+
+#eventStartTime:disabled,
+#eventEndTime:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

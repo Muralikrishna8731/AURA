@@ -1,0 +1,1092 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080a12">
+    <meta name="description" content="AURA — Personal AI Operating System">
+    <title>AURA | Personal AI Operating System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h1 class="logo">AURA<span>.</span></h1>
+            <p class="brand-caption">PERSONAL AI SYSTEM</p>
+        </div>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="active"><span>◈</span> Overview</a>
+            <a href="#assistant"><span>✧</span> AI Assistant</a>
+            <a href="#tasks"><span>▤</span> Tasks</a>
+            <a href="#goals"><span>◎</span> Goals</a>
+            <a href="#skills"><span>⌘</span> SkillTrack</a>
+            <a href="#projects"><span>◫</span> Projects</a>
+            <a href="#calendar"><span>▦</span> Calendar</a>
+            <a href="#notes"><span>▧</span> Notes</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-ai-card">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>AURA Core</strong>
+                    <small>Workspace available</small>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Designed for your ambitions.</p>
+                <span>VERSION 2.0</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="workspace-name">MY WORKSPACE</p>
+                <p class="breadcrumb">Personal Command Center</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    SYSTEM READY
+                </div>
+
+                <div class="profile-avatar">M</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             01. OVERVIEW
+        ========================== -->
+        <section id="overview" class="app-page active dashboard">
+
+            <div class="hero-section">
+
+                <div class="hero-content">
+
+                    <p class="greeting">YOUR PERSONAL INTELLIGENCE SPACE</p>
+
+                    <h2>Think beyond.<br><span>Achieve more.</span></h2>
+
+                    <p class="description">
+                        Welcome to AURA. Your personal AI operating system
+                        for learning, planning, creating and growing.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="hero-button"
+                        onclick="openPage('assistant'); history.replaceState(null, '', '#assistant');"
+                    >
+                        <span>✧</span> Open AURA Assistant
+                    </button>
+
+                </div>
+
+                <div class="hero-orbit" aria-hidden="true">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit orbit-three"></div>
+                    <div class="orbit-core">A</div>
+                    <div class="orbit-glow"></div>
+                </div>
+
+                <div class="hero-decoration"></div>
+
+            </div>
+
+
+            <!-- DASHBOARD OVERVIEW -->
+            <div class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-eyebrow">YOUR ACTIVITY</p>
+                        <h3>Workspace Overview</h3>
+                    </div>
+
+                    <span class="section-note">YOUR PERSONAL SPACE</span>
+
+                </div>
+
+
+                <div class="overview-grid">
+
+                    <article class="overview-card">
+
+                        <div class="overview-card-top">
+                            <span class="overview-icon violet">▤</span>
+                            <span class="card-indicator">TASKS</span>
+                        </div>
+
+                        <h3 id="totalTasks">0</h3>
+                        <p>Total Tasks</p>
+                        <small>Organize your daily work</small>
+
+                    </article>
+
+
+                    <article class="overview-card">
+
+                        <div class="overview-card-top">
+                            <span class="overview-icon cyan">◉</span>
+                            <span class="card-indicator">PENDING</span>
+                        </div>
+
+                        <h3 id="pendingTasks">0</h3>
+                        <p>Pending Tasks</p>
+                        <small>Work waiting for you</small>
+
+                    </article>
+
+
+                    <article class="overview-card">
+
+                        <div class="overview-card-top">
+                            <span class="overview-icon green">✓</span>
+                            <span class="card-indicator">COMPLETED</span>
+                        </div>
+
+                        <h3 id="completedTasks">0</h3>
+                        <p>Completed Tasks</p>
+                        <small>Your completed activities</small>
+
+                    </article>
+
+
+                    <article class="overview-card">
+
+                        <div class="overview-card-top">
+                            <span class="overview-icon orange">◎</span>
+                            <span class="card-indicator">GOALS</span>
+                        </div>
+
+                        <h3 id="totalGoals">0</h3>
+                        <p>Active Goals</p>
+                        <small>Your long-term direction</small>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+            
+<!-- SMART TASK INTELLIGENCE -->
+<div class="dashboard-section smart-task-section">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-eyebrow">INTELLIGENT TASK MONITOR</p>
+            <h3>Your Task Intelligence</h3>
+        </div>
+
+        <span class="section-note" id="taskMonitorDate">LIVE OVERVIEW</span>
+    </div>
+
+    <!-- SMART TASK COUNTS -->
+    <div class="smart-task-stats">
+
+        <article class="smart-task-stat overdue-stat">
+            <span class="smart-task-icon">!</span>
+            <div>
+                <h3 id="dashboardOverdueCount">0</h3>
+                <p>Overdue</p>
+            </div>
+        </article>
+
+        <article class="smart-task-stat today-stat">
+            <span class="smart-task-icon">◷</span>
+            <div>
+                <h3 id="dashboardDueTodayCount">0</h3>
+                <p>Due Today</p>
+            </div>
+        </article>
+
+        <article class="smart-task-stat upcoming-stat">
+            <span class="smart-task-icon">↗</span>
+            <div>
+                <h3 id="dashboardUpcomingCount">0</h3>
+                <p>Upcoming</p>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- TASK ALERTS -->
+    <div class="smart-task-panel">
+
+        <div class="smart-task-panel-heading">
+            <div>
+                <h3>Priority Attention</h3>
+                <p>Tasks that may need your attention.</p>
+            </div>
+
+            <button
+                type="button"
+                onclick="navigateTo('tasks')"
+            >
+                View All ↗
+            </button>
+        </div>
+
+        <div id="dashboardSmartTasks">
+            <p>Analyzing your tasks...</p>
+        </div>
+
+    </div>
+
+</div>
+
+            <!-- WORKSPACE MODULES -->
+            <div class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-eyebrow">CONNECTED WORKSPACE</p>
+                        <h3>Explore AURA</h3>
+                    </div>
+
+                    <span class="section-note">ALL MODULES</span>
+
+                </div>
+
+
+                <div class="module-grid">
+
+                    <article class="module-card" data-page="assistant">
+                        <div class="module-icon violet">✧</div>
+                        <div>
+                            <h3>AI Assistant</h3>
+                            <p>Think, ask questions and interact with AURA.</p>
+                        </div>
+                        <span class="module-arrow">↗</span>
+                    </article>
+
+
+                    <article class="module-card" data-page="tasks">
+                        <div class="module-icon cyan">▤</div>
+                        <div>
+                            <h3>Tasks</h3>
+                            <p>Manage activities, priorities and deadlines.</p>
+                        </div>
+                        <span class="module-arrow">↗</span>
+                    </article>
+
+
+                    <article class="module-card" data-page="goals">
+                        <div class="module-icon orange">◎</div>
+                        <div>
+                            <h3>Goals</h3>
+                            <p>Turn ambitions into meaningful milestones.</p>
+                        </div>
+                        <span class="module-arrow">↗</span>
+                    </article>
+
+
+                    <article class="module-card" data-page="skills">
+                        <div class="module-icon green">⌘</div>
+                        <div>
+                            <h3>SkillTrack</h3>
+                            <p>Build skills and monitor your learning.</p>
+                        </div>
+                        <span class="module-arrow">↗</span>
+                    </article>
+
+
+                    <article class="module-card" data-page="projects">
+                        <div class="module-icon blue">◫</div>
+                        <div>
+                            <h3>Projects</h3>
+                            <p>Organize ideas and development work.</p>
+                        </div>
+                        <span class="module-arrow">↗</span>
+                    </article>
+
+
+                    <article class="module-card" data-page="calendar">
+                        <div class="module-icon pink">▦</div>
+                        <div>
+                            <h3>Calendar</h3>
+                            <p>Keep track of events and important dates.</p>
+                        </div>
+                        <span class="module-arrow">↗</span>
+                    </article>
+
+
+                    <article class="module-card" data-page="notes">
+                        <div class="module-icon yellow">▧</div>
+                        <div>
+                            <h3>Notes</h3>
+                            <p>Capture ideas and organize knowledge.</p>
+                        </div>
+                        <span class="module-arrow">↗</span>
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACCESS -->
+            <div class="dashboard-section bottom-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">QUICK ACCESS</p>
+                        <h3>Start something new</h3>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+
+                    <button type="button" onclick="openPage('tasks')">
+                        <span>＋</span> Create a Task
+                    </button>
+
+                    <button type="button" onclick="openPage('goals')">
+                        <span>◎</span> Set a Goal
+                    </button>
+
+                    <button type="button" onclick="openPage('notes')">
+                        <span>▧</span> Write a Note
+                    </button>
+
+                    <button type="button" onclick="openPage('assistant')">
+                        <span>✧</span> Ask AURA
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             02. AI ASSISTANT
+        ========================== -->
+        <section id="assistant" class="app-page chat-workspace">
+
+            <div class="page-heading">
+                <p class="section-eyebrow">YOUR INTELLIGENCE CENTER</p>
+                <h2>AURA Assistant</h2>
+                <p>Think freely. Ask questions. Turn ideas into action.</p>
+            </div>
+
+            <div class="assistant-panel">
+
+                <div class="chat-header">
+
+                    <div class="assistant-identity">
+                        <div class="assistant-symbol">✧</div>
+                        <div>
+                            <h3>AURA</h3>
+                            <p>Personal AI Assistant</p>
+                        </div>
+                    </div>
+
+                    <span class="ai-status">● Ready</span>
+
+                </div>
+
+
+                <div class="chat-messages" id="chatMessages">
+
+                    <div class="message aura-message">
+                        <span class="message-label">AURA</span>
+                        <p>
+                            Hello! I'm AURA. Your ideas, plans and questions
+                            have a place here. What would you like to work on?
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="chat-input-area">
+
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Message AURA..."
+                        autocomplete="off"
+                    >
+
+                    <button id="sendButton" type="button">
+                        Send ↗
+                    </button>
+
+                </div>
+
+                <p class="chat-disclaimer">
+                    AI engine integration is planned for the next development stage.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             03. TASKS
+        ========================== -->
+        <section id="tasks" class="app-page">
+
+            <div class="page-heading">
+                <p class="section-eyebrow">PLAN YOUR DAY</p>
+                <h2>My Tasks</h2>
+                <p>Organize your activities and stay on top of deadlines.</p>
+            </div>
+
+
+            <div class="feature-panel">
+
+                <h3>Create a Task</h3>
+
+                <form id="taskForm">
+
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        placeholder="What do you need to accomplish?"
+                        required
+                    >
+
+                    <input
+                        type="date"
+                        id="taskDeadline"
+                    >
+
+                    <select id="taskPriority">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+
+                    <button type="submit">+ Add Task</button>
+
+                </form>
+
+            </div>
+
+
+            <div class="feature-panel">
+
+                <h3>Task Overview</h3>
+
+                <div class="task-statistics">
+
+                    <div>
+                        <h2 id="totalTasks">0</h2>
+                        <p>Total Tasks</p>
+                    </div>
+
+                    <div>
+                        <h2 id="pendingTasks">0</h2>
+                        <p>Pending</p>
+                    </div>
+
+                    <div>
+                        <h2 id="completedTasks">0</h2>
+                        <p>Completed</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="feature-panel">
+
+                <h3>My Task List</h3>
+
+                <div class="task-filters">
+
+                    <button type="button" class="filter-btn active" data-filter="all">
+                        All
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="pending">
+                        Pending
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="completed">
+                        Completed
+                    </button>
+
+                </div>
+
+                <div id="taskList">
+                    <p>No tasks yet. Create your first task!</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             04. GOALS
+        ========================== -->
+        <section id="goals" class="app-page">
+
+            <div class="page-heading">
+                <p class="section-eyebrow">YOUR DIRECTION</p>
+                <h2>My Goals</h2>
+                <p>Set meaningful goals and track your progress.</p>
+            </div>
+
+
+            <div class="feature-panel">
+
+                <h3>Create a Goal</h3>
+
+                <form id="goalForm">
+
+                    <input
+                        type="text"
+                        id="goalTitle"
+                        placeholder="What do you want to achieve?"
+                        required
+                    >
+
+                    <select id="goalCategory">
+                        <option value="Career">Career</option>
+                        <option value="Learning">Learning</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Project">Project</option>
+                    </select>
+
+                    <input type="date" id="goalDeadline" required>
+
+                    <button type="submit">+ Create Goal</button>
+
+                </form>
+
+            </div>
+
+
+            <div class="feature-panel">
+
+                <h3>Goal Overview</h3>
+
+                <div class="task-statistics">
+
+                    <div>
+                        <h2 id="totalGoals">0</h2>
+                        <p>Total Goals</p>
+                    </div>
+
+                    <div>
+                        <h2 id="activeGoals">0</h2>
+                        <p>Active Goals</p>
+                    </div>
+
+                    <div>
+                        <h2 id="completedGoals">0</h2>
+                        <p>Completed Goals</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="feature-panel">
+
+                <h3>My Goals</h3>
+
+                <div id="goalList">
+                    <p>No goals yet. Create your first goal!</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             05. SKILLTRACK
+        ========================== -->
+        <section id="skills" class="app-page">
+
+            <div class="page-heading">
+                <p class="section-eyebrow">CONTINUOUS GROWTH</p>
+                <h2>SkillTrack</h2>
+                <p>Build knowledge, develop skills and track your learning.</p>
+            </div>
+
+
+            <!-- LEARNING STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3 id="totalLearningPaths">0</h3>
+                    <p>Learning Paths</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="totalLessons">0</h3>
+                    <p>Total Lessons</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="completedLessons">0</h3>
+                    <p>Completed Lessons</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="overallProgress">0%</h3>
+                    <p>Overall Progress</p>
+                </div>
+
+            </div>
+
+
+            <!-- CREATE LEARNING PATH -->
+            <div class="feature-panel">
+
+                <h3>Create Learning Path</h3>
+                <p>Create a subject or skill you want to learn.</p>
+
+                <form id="learningPathForm">
+
+                    <input
+                        type="text"
+                        id="learningPathTitle"
+                        placeholder="Example: C++ Programming"
+                        required
+                    >
+
+                    <select id="learningPathCategory" required>
+                        <option value="Programming">Programming</option>
+                        <option value="DSA">Data Structures & Algorithms</option>
+                        <option value="Database">Database</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="AI & ML">AI & Machine Learning</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <textarea
+                        id="learningPathDescription"
+                        placeholder="Describe what you want to learn..."
+                        rows="3"
+                    ></textarea>
+
+                    <button type="submit">+ Create Learning Path</button>
+
+                </form>
+
+            </div>
+
+
+            <!-- MY LEARNING PATHS -->
+            <div class="feature-panel">
+
+                <h3>My Learning Paths</h3>
+                <p>Your subjects and learning journeys.</p>
+
+                <div id="learningPathsList">
+                    <p>No learning paths yet. Create your first one!</p>
+                </div>
+
+            </div>
+
+
+            <!-- LESSON MANAGEMENT -->
+            <div class="feature-panel">
+
+                <h3>My Lessons</h3>
+                <p>Track individual topics inside your learning paths.</p>
+
+                <div id="lessonsSection">
+                    <p>Select a learning path to view its lessons.</p>
+                </div>
+
+            </div>
+
+
+            <!-- PROGRESS TRACKER -->
+            <div class="feature-panel">
+
+                <h3>Progress Tracker</h3>
+                <p>Monitor your completed lessons and learning progress.</p>
+
+                <div class="progress-container">
+
+                    <div class="progress-info">
+                        <span>Overall Learning Progress</span>
+                        <strong id="progressPercentage">0%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            id="overallProgressBar"
+                            class="progress-fill"
+                            style="width: 0%;"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             06. PROJECTS
+        ========================== -->
+        <section id="projects" class="app-page">
+
+            <div class="page-heading">
+                <p class="section-eyebrow">BUILD YOUR IDEAS</p>
+                <h2>Projects</h2>
+                <p>Manage your ideas, development and ongoing work.</p>
+            </div>
+
+            <div class="feature-panel">
+                <h3>My Projects</h3>
+                <p>Your active and completed projects will appear here.</p>
+            </div>
+
+            <div class="feature-panel">
+                <h3>Project Progress</h3>
+                <p>Track milestones and project development.</p>
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             07. CALENDAR
+        ========================== -->
+        <section id="calendar" class="app-page">
+
+            <div class="page-heading">
+                <p class="section-eyebrow">YOUR SCHEDULE</p>
+                <h2>Calendar</h2>
+                <p>Organize your events, plans and important dates.</p>
+            </div>
+
+
+            <!-- CALENDAR STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Events</p>
+                    <h3 id="totalEvents">0</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Upcoming Events</p>
+                    <h3 id="upcomingEvents">0</h3>
+                </div>
+
+            </div>
+
+
+            <!-- CREATE EVENT -->
+            <div class="feature-panel">
+
+                <h3>Create an Event</h3>
+                <p>Add an event to your personal schedule.</p>
+
+                <form id="eventForm">
+
+                    <input
+                        type="text"
+                        id="eventTitle"
+                        placeholder="Enter event title..."
+                        required
+                    >
+
+                    <textarea
+                        id="eventDescription"
+                        placeholder="Describe your event..."
+                        rows="3"
+                    ></textarea>
+
+                    <label for="eventDate">Event Date</label>
+
+                    <input
+                        type="date"
+                        id="eventDate"
+                        required
+                    >
+
+                    <label for="eventStartTime">Start Time</label>
+
+                    <input
+                        type="time"
+                        id="eventStartTime"
+                    >
+
+                    <label for="eventEndTime">End Time</label>
+
+                    <input
+                        type="time"
+                        id="eventEndTime"
+                    >
+
+                    <select id="eventCategory">
+                        <option value="General">General</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Studies">Studies</option>
+                        <option value="Projects">Projects</option>
+                        <option value="Development">Development</option>
+                        <option value="Meetings">Meetings</option>
+                    </select>
+
+                    <button type="submit">Save Event</button>
+
+                </form>
+
+            </div>
+
+
+            <!-- SAVED EVENTS -->
+            <div class="feature-panel">
+
+                <h3>My Events</h3>
+                <p>Your scheduled events and upcoming plans.</p>
+
+                <div id="eventsList">
+                    <p>Loading your events...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             08. NOTES
+        ========================== -->
+        
+<!-- =========================
+     08. NOTES
+========================== -->
+<section id="notes" class="app-page">
+
+    <div class="page-heading">
+        <p class="section-eyebrow">YOUR KNOWLEDGE SPACE</p>
+        <h2>Notes</h2>
+        <p>Capture thoughts, ideas and important information.</p>
+    </div>
+
+    <!-- NOTES OVERVIEW -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Notes</p>
+            <h3 id="totalNotes">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Pinned Notes</p>
+            <h3 id="pinnedNotes">0</h3>
+        </div>
+
+    </div>
+
+    <!-- CREATE NOTE -->
+    <div class="feature-panel notes-create-panel">
+
+        <div class="notes-panel-heading">
+            <div>
+                <p class="section-eyebrow">QUICK CAPTURE</p>
+                <h3>Create a Note</h3>
+                <p>Give your ideas a space to grow.</p>
+            </div>
+
+            <span class="notes-heading-icon">✎</span>
+        </div>
+
+        <form id="noteForm" class="notes-form">
+
+            <div class="notes-form-group">
+                <label for="noteTitle">Note Title</label>
+
+                <input
+                    type="text"
+                    id="noteTitle"
+                    placeholder="Give your note a meaningful title..."
+                    maxlength="120"
+                    required
+                >
+            </div>
+
+            <div class="notes-form-group">
+                <label for="noteCategory">Category</label>
+
+                <select id="noteCategory">
+                    <option value="General">General</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Studies">Studies</option>
+                    <option value="Projects">Projects</option>
+                    <option value="Ideas">Ideas</option>
+                    <option value="Development">Development</option>
+                </select>
+            </div>
+
+            <div class="notes-form-group">
+                <label for="noteContent">Your Note</label>
+
+                <textarea
+                    id="noteContent"
+                    placeholder="Start writing your thoughts, ideas, reminders or important information..."
+                    rows="7"
+                ></textarea>
+            </div>
+
+            <label class="notes-pin-option" for="notePinned">
+                <input type="checkbox" id="notePinned">
+                <span class="notes-pin-check"></span>
+
+                <span>
+                    <strong>Pin this note</strong>
+                    <small>Keep this note at the top of your collection.</small>
+                </span>
+            </label>
+
+            <div class="notes-form-footer">
+                <span>✧ Your ideas, organized.</span>
+                <button type="submit">Save Note <span>↗</span></button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- SAVED NOTES -->
+    <div class="feature-panel notes-collection-panel">
+
+        <div class="notes-collection-heading">
+            <div>
+                <p class="section-eyebrow">YOUR COLLECTION</p>
+                <h3>My Notes</h3>
+                <p>Your saved knowledge, thoughts and ideas.</p>
+            </div>
+
+            <span class="notes-collection-icon">▧</span>
+        </div>
+
+        <div id="notesList" class="notes-grid">
+            <p>Loading your notes...</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- =========================
+             EDIT TASK MODAL
+        ========================== -->
+        <div class="modal-overlay" id="editTaskModal">
+
+            <div class="edit-modal">
+
+                <div class="modal-header">
+
+                    <div>
+                        <h2>Edit Task</h2>
+                        <p>Update your task details.</p>
+                    </div>
+
+                    <button type="button" id="closeEditModal">×</button>
+
+                </div>
+
+
+                <form id="editTaskForm">
+
+                    <label for="editTaskTitle">Task Name</label>
+                    <input type="text" id="editTaskTitle" required>
+
+                    <label for="editTaskDeadline">Deadline</label>
+                    <input type="date" id="editTaskDeadline">
+
+                    <label for="editTaskPriority">Priority</label>
+
+                    <select id="editTaskPriority">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+
+
+                    <div class="modal-actions">
+
+                        <button type="button" id="cancelEditTask">
+                            Cancel
+                        </button>
+
+                        <button type="submit">
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- FLOATING ASSISTANT -->
+<button
+    type="button"
+    id="assistantLauncher"
+    class="assistant-launcher"
+    aria-label="Open AURA Assistant"
+    title="Talk to AURA"
+>
+    <span class="launcher-icon">✧</span>
+    <span class="assistant-launcher-pulse"></span>
+</button>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
